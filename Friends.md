@@ -4,8 +4,33 @@ Web interface can be found under https://www.gog.com/account/chat
 
 USERID is a ID of currently logged in user
 
+__API URL: https://chat.gog.com/__
+
+# Basic
+## List of friends
+__GET__ /users/`USERID`/friends
+
+Returns list of Users
+```json
+{
+    "items": [{
+	"user_id": "USERID",
+	"username": "Nickname",
+	"is_employee": false,
+	"images": {
+		"medium": "https://images.gog.com/4b28fd97134bb6ceea90f443c84db054fa48e21e693f649e8dd8f7dac2a5ae3c_avm.jpg",
+		"medium_2x": "https://images.gog.com/4b28fd97134bb6ceea90f443c84db054fa48e21e693f649e8dd8f7dac2a5ae3c_avm2.jpg"
+	}
+    }]
+
+}
+```
+## Get friend invites
+__GET__ /users/`USERID`/invitations
+
+# Chat
 ## Send a message
-You can send a message by making a __POST__ request https://chat.gog.com/users/USERID/rooms/ROOMID/messages
+__POST__ /users/`USERID`/rooms/`ROOMID`/messages
 
 You have to also provide a content as application/json body:
 ```json
@@ -15,11 +40,13 @@ You have to also provide a content as application/json body:
 ```
 
 ## Get messages in a room
-__GET__ request https://chat.gog.com/users/USERID/rooms/ROOMID/messages
+__GET__ /users/USERID/rooms/ROOMID/messages
 
 Response contains total_count of messages, limit per page and actual list of returned messages
 ```json
 {
+        "total_count": 1,
+        "limit": 50,
 	"items": [
 		{
 			"id": "418723223",
