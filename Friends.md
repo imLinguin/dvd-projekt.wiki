@@ -66,3 +66,7 @@ Response contains total_count of messages, limit per page and actual list of ret
 	]
 }
 ```
+## Chat embed
+Instead of trying to build custom client you can embed URL website using this url
+
+https://chat.gog.com/users/`USERID`/chat?access_token=`ACCESS_TOKEN`&isEmbedFrom=client
